@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <title>Canlı akış · Portföy ve Talep</title>
+    <link rel="icon" href="./logo.svg">
+    <link rel="preload" as="font" href="./latin.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="./latin-ext.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Kayıtlara geç</a>
+    <header class="mast">
+      <div class="wrap top">
+        <a class="brand" href="./"><img src="./logo.svg" alt="" width="36" height="36">Portföy ve Talep</a>
+        <nav aria-label="Ana menü">
+          <button id="feed" data-view="feed" aria-current="page"><i data-icon="activity"></i>Canlı akış</button>
+          <button id="pairs" data-view="pairs"><i data-icon="link"></i>Eşleşmeler <span id="pair-count"></span></button>
+        </nav>
+        <div class="tools">
+          <button class="demo-tag" id="demo" data-open="connection" hidden><i data-icon="flask"></i>Demo</button>
+          <button class="icon-btn" data-open="help" aria-label="Yardım" title="Yardım"><i data-icon="help"></i></button>
+          <button id="profile" data-open="profile" aria-label="Hesabım" hidden></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <div id="gate" role="status">
+        <noscript>Listeyi kullanmak için JavaScript’i etkinleştirin.</noscript>
+        <p>Akış yükleniyor…</p>
+      </div>
+      <div id="workspace" hidden>
+        <section class="heading" aria-labelledby="title">
+          <div class="headline"><h1 id="title">Canlı akış</h1><span id="status"></span></div>
+          <div class="stream">
+            <div class="sync"><span id="updated"></span>
+              <button class="icon-btn" id="sync" data-action="sync" title="Şimdi yenile" aria-label="Şimdi yenile"><i data-icon="refresh"></i></button>
+            </div>
+            <button id="group" class="control" data-open="connection" title="Bağlantıyı yönet">
+              <i data-icon="whatsapp"></i><span id="group-name"></span><i data-icon="chevron"></i>
+            </button>
+          </div>
+        </section>
+        <div id="warning" role="status" hidden></div>
+        <section id="summary" aria-label="Kayıt türüne göre süz"></section>
+        <section class="panel" aria-label="Arama ve sonuçlar">
+          <div class="bar">
+            <div class="search">
+              <i data-icon="search"></i>
+              <input id="search" type="search" autocomplete="off" placeholder="Bölge, proje, kod, danışman…" aria-label="Bölge, proje, kod veya danışman ara" aria-keyshortcuts="/">
+              <kbd>/</kbd>
+            </div>
+            <div id="quick"></div>
+            <button class="control" id="filter" data-open="filters"><i data-icon="sliders"></i>Filtreler<span id="filter-count" hidden></span></button>
+            <div class="sort" id="sort"></div>
+          </div>
+          <div id="applied" hidden></div>
+          <div id="pending" aria-live="polite"></div>
+          <div id="results"></div>
+          <div id="pagination"></div>
+        </section>
+        <footer><span id="notice"></span><span>İstanbul saati (UTC+3)</span></footer>
+      </div>
+    </main>
+    <dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+    <div id="toast" hidden role="status"></div>
+    <div class="sr" id="announcement" aria-live="polite"></div>
+  </body>
+</html>
